@@ -27,13 +27,9 @@ public class GeneticProgrammingDummy {
     String[] terminalset = {"1","2","3","4","5","6","7","8","9"};
 
     GPNode root = GenTree.grow(functionSet, terminalset, 5);
-    // System.out.println(root.getValue());
-    // System.out.println(root.getDepth());
-    // System.out.println(root.getParent());
-    // System.out.println(root.getArity());
 
-    System.out.println(root.getChildren().get(0).getValue());
-    System.out.println(root.getChildren().get(1).getValue());
+    System.out.println("root"+root.getValue());
+
     System.out.print(root.getExpression());
     
 
@@ -68,6 +64,7 @@ class GPNode{
         this.value = value;
         this.depth = depth;
         this.parent = parent;
+        this.arity = arity;
     }
 
        String getExpression(){
@@ -148,15 +145,20 @@ class GenTree{
     }
 
     private static void genSub(GPNode root,String[] functionSet, String[] terminalSet){
+       
         for(int i = 1; i <= root.getArity(); i++)
         {
             int f_or_t = (int)Math.round(Math.random()*(1));
-            
-            if (f_or_t == 0){
-                root.addChild(new GPNode(functionSet[(int)(Math.round(Math.random()*(functionSet.length-1)))],1,2,root));
+
+            //if function node, f_or_t = 0
+            if(f_or_t == 0){
+                GPNode child = new GPNode(functionSet[(int)(Math.round(Math.random()*(functionSet.length-1)))],1,2,root);
+                root.addChild(child);
+                genSub(child, functionSet, terminalSet);
             }
-            else if (f_or_t == 1){
-                root.addChild(new GPNode(terminalSet[(int)(Math.round(Math.random()*(terminalSet.length-1)))],1,0,root));
+            else{
+                GPNode child = new GPNode(terminalSet[(int)(Math.round(Math.random()*(terminalSet.length-1)))],1,0,root);
+                root.addChild(child);
             }
         }
     }
